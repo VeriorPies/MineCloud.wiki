@@ -18,7 +18,7 @@ We place all of the common settings needed to host a multiplayer server under th
 
 ### How do I make changes to my server after I've deployed it?
 
-To make changes to the server files, connect to your EC2 instance with an SFTP client ([WinSCP](https://winscp.net/eng/index.php)).   
+To make changes to the server files, connect to your EC2 instance with an SFTP client (ex: [WinSCP](https://winscp.net/eng/index.php)).   
 The server folder is `/opt/minecloud/server`.
 
 

@@ -18,4 +18,9 @@ We place all of the common settings needed to host a multiplayer server under th
 
 ### How do I make changes to my server after I've deployed it?
 
-To make changes to the server files, connect to your EC2 with an SFTP client ([WinSCP](https://winscp.net/eng/index.php)). The server folder is `/opt/minecloud/server`
+To make changes to the server files, connect to your EC2 with an SFTP client ([WinSCP](https://winscp.net/eng/index.php)).   
+The server folder is `/opt/minecloud/server`.
+
+
+### How do I remove/uninstall MineCloud from my AWS account?
+To remove MineCloud, delete the `MineCloud` stack in AWS CloudFormation and go to the AWS S3 console to delete the backup bucket. We also highly recommend checking the *EC2 Spot requests page* to make sure there isn't any dangling spot request. 

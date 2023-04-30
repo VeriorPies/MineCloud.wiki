@@ -2,7 +2,7 @@
 
 - When deploying the MineCloud stack: 
   - _Command registration lambda_ will register all the Discord commands
-  - Setup all the resources needed, including a `MineCloud` system service, on the EC2 instance
+  - CloudFormation will setup all the resources needed in EC2, including a `MineCloud` system service, on the EC2 instance
 - When entering commands in the Discord Channel:  
   - The discord server will invoke the Discord _interaction endpoint lambda_'s function URL, the _interaction endpoint lambda_ will validate the request with the Discord APP public key then invoke the _Discord commands processing lambda_ asynchronously to process the Discord commands
   - The reason for having 2 separate lambdas is because Discord required a < 3 sec response time. And when there's a cold start, adding up with all the API invocation time, it's very easy to exceed the 3-sec limit.

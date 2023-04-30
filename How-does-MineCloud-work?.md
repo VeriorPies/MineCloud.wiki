@@ -6,7 +6,7 @@
 - When entering commands in the Discord Channel:  
   - The discord server will invoke the Discord _interaction endpoint lambda_'s function URL, the _interaction endpoint lambda_ will validate the request with the Discord APP public key then invoke the _Discord commands processing lambda_ asynchronously to process the Discord commands
   - The reason for having 2 separate lambdas is because Discord required a < 3 sec response time. And when there's a cold start, adding up with all the API invocation time, it's very easy to exceed the 3-sec limit.
-  - The interaction is very lightweight - we also increased its memory to 1024 to further reduce the cold start time.  
+  - The interaction lambda is very lightweight - we also increased its memory to 1024 to further reduce the cold start time.  
 - The _Discord commands processing lambda_ is the main lambda to interact with the EC2 instance: 
   - After talking with the EC2 instance, the commands processing lambda will then update the Discord response using the response token.
   - The game server is packed and managed by the `MineCloud` system service

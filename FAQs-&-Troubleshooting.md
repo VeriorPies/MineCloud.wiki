@@ -12,7 +12,7 @@ To customize your server (no matter is adding new MODs or your old Minecraft wor
 The Game server is running in a [Screen](https://www.gnu.org/software/screen/) session. To interact with the server terminal, connect to the EC2 instance (either via EC2 AWS console or ssh), type `sudo screen -ls` to list out the screen session, and type `sudo screen -r` to enter the session. When done, use `Ctrl-a Ctrl-d` to exit the session.
 
 
-### How do I modify MineCloud to host other Multiplayer games?
+### How do I configure MineCloud to host other multiplayer games?
 
 Please refer to the [Terraria server example](https://github.com/VeriorPies/MineCloud/tree/Terraria) for more information.  
 

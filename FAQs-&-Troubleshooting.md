@@ -14,7 +14,7 @@ The Game server is running in a [Screen](https://www.gnu.org/software/screen/) s
 
 ### How do I modify MineCloud to host other Multiplayer games?
 
-We place all of the common settings needed to host a multiplayer server under the `minecloud_configs` folder, these settings include "opening ports", "script to check current online user", "EC2 init settings" and "server's start/stop script".
+Please refer to the [Terraria server example](https://github.com/VeriorPies/MineCloud/tree/Terraria) for more information.  
 
 ### How do I make changes to my server after I've deployed it?
 

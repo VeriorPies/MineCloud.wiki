@@ -10,6 +10,6 @@
 - The _Discord commands processing lambda_ is the main lambda to interact with the EC2 instance: 
   - After talking with the EC2 instance, the commands processing lambda will then update the Discord response using the response token.
   - The game server is packed and managed by the `MineCloud` system service
-  - When receiving commands (ex: server backup commands), the EC2 instance will run the corresponding script and send back the result to the Discord channel using the Webhook provided
+  - When receiving commands (ex: server backup commands), the EC2 instance will run the corresponding script and send back the result to the Discord channel using the Webhook provided.
 - When there's no one online, the EC2 instance will shut down the MineCloud system service, check for backup and stop the EC2 instance.
   - By default, checking online player count is done by checking TCP connections on port 25565 (the "Minecraft way") - this logic can be easily modified by replacing the `get_connection_count.sh` script. 

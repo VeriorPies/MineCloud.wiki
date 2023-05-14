@@ -37,7 +37,7 @@ Here're some info about how to set up a WinSCP client (will fill in more details
     - Before connecting, you will want to change the files owner first. To do so:  
         - In the EC2 terminal launched in previous steps. Run `sudo su` to become root user, and run `chown -R ec2-user:ec2-user /opt/minecloud/server` to change the owner of the server files to our WinSCP login user.
         - This is a workaround of our current user permission setup. We will further address this in the future release.  
-    - Open WinSCP, paste in the server IP, click "Advanced" => "SSH/Authentication",  and select the private key.  
+    - Open WinSCP, paste in the server IP, click "Advanced" => "SSH/Authentication" and select the private key.  
     - Save and click "Login" to connect. Input "ec2-user" for the user name when prompted.   
     - You are all set now! Navigate to `/opt/minecloud/server` and start editing the world files.  
 

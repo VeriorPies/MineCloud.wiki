@@ -23,8 +23,23 @@ Please refer to the [Terraria server example](https://github.com/VeriorPies/Mine
 
 ### How do I make changes to my server after I've deployed it?
 
-To make changes to the server files, connect to your EC2 instance with an SFTP client (ex: [WinSCP](https://winscp.net/eng/index.php)).   
-The server folder is `/opt/minecloud/server`.
+To make changes to the server files, connect to your EC2 instance with a SFTP client (ex: [WinSCP](https://winscp.net/eng/index.php)). The server folder is `/opt/minecloud/server`.  
+Here're some info about how to set up a WinSCP client (will fill in more details later):  
+- Download and install [WinSCP](https://winscp.net/eng/index.php)
+- Install Putty (which should come with `PuTTY Key Generator`)
+- Setup key pair:  
+    - Open `PuTTY Key Generator` and click "Generate". When done, you should see your public key in the "Public key for pasting into OpenSSH authorized_keys" field
+    - Turn on your EC2 instance, connect to the instance terminal via the AWS web console
+    - Type `sudo nano .ssh/authorized_keys` to edit. Copy and paste in the public key from the "Public key for pasting into OpenSSH authorized_keys" field as a new line and `ctrl+x` to save the file.  
+    - In `PuTTY Key Generator`, click "Save private key" to save your private key.
+    - Your keypair is ready now!
+- Connect to your machine with WinSCP to edit the server files
+    - Before connecting, you will want to change the files owner first. To do so:  
+        - In the EC2 terminal launched in previous steps. Run `sudo su` to become root user, and run `chown -R ec2-user:ec2-user /opt/minecloud/server` to change the owner of the server files to our WinSCP login user.
+        - This is a workaround of our current user permission setup. We will further address this in our future release.  
+    - Open WinSCP, paste in the server IP, click "Advanced" => "SSH/Authentication",  and select the private key.  
+    - Save and click "Login" to connect. Input "ec2-user" for the user name when prompted.   
+    - You are all set now! Navigate to `/opt/minecloud/server` and start editing the world files.  
 
 
 ### How do I remove/uninstall MineCloud from my AWS account?

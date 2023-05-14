@@ -1,5 +1,5 @@
 ### How do I change the Minecraft server version?
-The easiest way to change the Minecraft server version is to change the `MINECRAFT_SERVER_DOWNLOAD_URL` in `minecloud_configs\advanced_configs\minecraft-server-download-url.ts`. There are some websites that collect the download links of older versions of Minecraft (ex: [MCVersion.net](https://mcversions.net/))  
+The easiest way to change the Minecraft server version is by changing the `MINECRAFT_SERVER_DOWNLOAD_URL` in `minecloud_configs\advanced_configs\minecraft-server-download-url.ts`. There are some websites that collect the download links of older versions of Minecraft (ex: [MCVersion.net](https://mcversions.net/))  
 
 ### How do I add MODs to the server? / How do I use my old Minecraft world?
 To customize your server (no matter is adding new MODs or your old Minecraft world):

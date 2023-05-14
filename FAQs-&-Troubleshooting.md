@@ -39,7 +39,7 @@ Here're some info about how to set up a WinSCP client (will fill in more details
         - This is a workaround of our current user permission setup. We will further address this in the future release.  
     - Open WinSCP, paste in the server IP, click "Advanced" => "SSH/Authentication" and select the private key.  
     - Save and click "Login" to connect. Input "ec2-user" for the user name when prompted.   
-    - You are all set now! Navigate to `/opt/minecloud/server` and start editing the world files.  
+    - You are all set now! Navigate to `/opt/minecloud/server` and start editing the server and world files.  
 
 
 ### How do I remove/uninstall MineCloud from my AWS account?

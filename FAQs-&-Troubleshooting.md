@@ -10,7 +10,10 @@ To customize your server (no matter is adding new MODs or your old Minecraft wor
 
 ### How do I interact with my server terminal?
 
-The Game server is running in a [Screen](https://www.gnu.org/software/screen/) session. To interact with the server terminal, connect to the EC2 instance (either via EC2 AWS console or ssh), type `sudo screen -ls` to list out the screen session, and type `sudo screen -r` to enter the session. When done, use `Ctrl-a Ctrl-d` to exit the session.
+The Game server is running in a [Screen](https://www.gnu.org/software/screen/) session. To interact with the server terminal:  
+- connect to the EC2 instance (either via EC2 AWS console or ssh) 
+- type `sudo screen -ls` to list out the screen session, and type `sudo screen -r` to enter the session. 
+- When done, use `Ctrl-a Ctrl-d` to exit the session.
 
 
 ### How do I configure MineCloud to host other multiplayer games?

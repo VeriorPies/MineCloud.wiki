@@ -5,7 +5,7 @@ The easiest way to change the Minecraft server version is to change the `MINECRA
 To customize your server (no matter is adding new MODs or your old Minecraft world):
   - Pack your server folder as `server.zip` (**make sure the files are at the top level of the zip file**)  and replace `minecloud_configs/server/server.zip`
   - In `minecloud_configs/MineCloud-Configs.ts`, set `DEPLOY_LOCAL_SERVER_EXECUTABLE = true`
-  - Run `npx cdk deploy` to deploy (Don't forget to clean up the dangling spot request if this's not your first time deploying!)
+  - Run `npx cdk deploy` to deploy (**don't forget to clean up the dangling spot request if this's not your first time deploying!**)
 
 
 ### How do I interact with my server terminal?

@@ -54,7 +54,7 @@ Here's some info about how to set up a WinSCP client (will fill in more details 
     - Save and click "Login" to connect. Input "ec2-user" for the user name when prompted.   
     - You are all set now! Navigate to `/opt/minecloud/server` and start editing the server and world files.  
 
-### My game server can't start (the game server keeps restarting and spamming messages in the Discord channel).  How can I debug it?  
+### My game server can't start (the game server keeps restarting and spamming messages in the Discord channel).  How can I troubleshooting?  
 When you are seeing repeated messages in Discord saying the server is on and off, this means MineCloud system service isn't able to start your game service by running `start_server.sh` and is trying to restart the game server.   
 To debug what's causing the issue: 
   - Connect to the EC2 instance

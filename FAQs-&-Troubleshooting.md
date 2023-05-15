@@ -57,7 +57,7 @@ To remove MineCloud, delete the `MineCloud` stack in AWS CloudFormation and go t
 When you are seeing repeated messages in Discord saying the server is on and off, this means MineCloud system service isn't able to start your game service by running `start_server.sh` and is trying to restart the game server.   
 To debug what's causing the issue: 
   - Connect to the EC2 instance
-  - Run `sudo systemctl stop minecloud.service` to pause the server
+  - Run `sudo systemctl stop minecloud.service` to pause the service
   - Go to `/opt/minecloud/server` directory and run `sudo ./start_server.sh` and observed what happen  
   - As long as you can start the server by running the `start_server.sh` script, the game server should spin up successfully on the machine start
   - When done, start the service again by running `sudo systemctl start minecloud.service` 

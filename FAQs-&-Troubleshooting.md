@@ -53,7 +53,11 @@ Here are some useful info for changing the Java version:
 ### How do I remove/uninstall MineCloud from my AWS account?
 To remove MineCloud, delete the `MineCloud` stack in AWS CloudFormation and go to the AWS S3 console to delete the backup bucket. We also highly recommend checking the *EC2 Spot requests page* to make sure there isn't any dangling spot request. 
 
-### My game server can't start (The game server keeps restarting and spamming messages in the Discord channel).  How can I debug it?  
-When you are seeing repeated messages in Discord saying the server is on and off, this means MineCloud system service isn't able to start your game service by running `start_server.sh` and MineCloud service is trying to restart the game server.  
-To debug the issue, you can connect to the EC2 instance, go to `/opt/minecloud/server` directory and run `sudo ./start_server.sh`. 
-As long as you can start the server by running the `start_server.sh` script, the game server should spin up successfully on the machine start.  
+### My game server can't start (the game server keeps restarting and spamming messages in the Discord channel).  How can I debug it?  
+When you are seeing repeated messages in Discord saying the server is on and off, this means MineCloud system service isn't able to start your game service by running `start_server.sh` and is trying to restart the game server.   
+To debug what's causing the issue: 
+  - Connect to the EC2 instance
+  - Run `sudo systemctl stop minecloud.service` to pause the server
+  - Go to `/opt/minecloud/server` directory and run `sudo ./start_server.sh` and observed what happen  
+  - As long as you can start the server by running the `start_server.sh` script, the game server should spin up successfully on the machine start
+  - When done, start the service again by running `sudo systemctl start minecloud.service` 

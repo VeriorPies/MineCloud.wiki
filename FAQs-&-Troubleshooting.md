@@ -17,7 +17,7 @@ The Game server is running in a [Screen](https://www.gnu.org/software/screen/) s
 - When done, use `Ctrl-a Ctrl-d` to exit the session.
 
 ### How do I add MODs to the server? / How do I use my old Minecraft world?
-To customize your server (no matter is adding new MODs or your old Minecraft world):
+To spin up MineCloud with your custom server (no matter with MODs or the old Minecraft world):
   - Pack your server folder as `server.zip` (**make sure the files are at the top level of the zip file**)  and replace `minecloud_configs/server/server.zip`
   - In `minecloud_configs/MineCloud-Configs.ts`, set `DEPLOY_LOCAL_SERVER_EXECUTABLE = true`
   - If needed, edit the server start-up commands in `minecloud_configs/server/start_server.sh`

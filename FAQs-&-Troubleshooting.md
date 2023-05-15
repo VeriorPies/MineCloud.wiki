@@ -42,7 +42,9 @@ Here're some info about how to set up a WinSCP client (will fill in more details
     - You are all set now! Navigate to `/opt/minecloud/server` and start editing the server and world files.  
 
 ### How do I change the Java version?  
-MineCloud [install Java using yum](https://github.com/VeriorPies/MineCloud/blob/9b4d7edee351a5d3b8fcb191d34ae4f6f00a586b/minecloud_configs/advanced_configs/custom-instance-init.ts#L16).    Here are some useful info for changing the Java version:  
+MineCloud [install Java using yum](https://github.com/VeriorPies/MineCloud/blob/9b4d7edee351a5d3b8fcb191d34ae4f6f00a586b/minecloud_configs/advanced_configs/custom-instance-init.ts#L16). 
+ 
+Here are some useful info for changing the Java version:  
 - [Amazon Corretto 8 Installation Instructions](https://docs.aws.amazon.com/corretto/latest/corretto-8-ug/amazon-linux-install.html)
 - [Amazon Corretto 11 Installation Instructions](https://docs.aws.amazon.com/corretto/latest/corretto-11-ug/amazon-linux-install.html)
 - [Amazon Corretto 17 Installation Instructions](https://docs.aws.amazon.com/corretto/latest/corretto-17-ug/amazon-linux-install.html)

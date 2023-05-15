@@ -58,6 +58,6 @@ When you are seeing repeated messages in Discord saying the server is on and off
 To debug what's causing the issue: 
   - Connect to the EC2 instance
   - Run `sudo systemctl stop minecloud.service` to pause the service
-  - Go to `/opt/minecloud/server` directory and run `sudo ./start_server.sh` and observed what happen  
+  - Go to `/opt/minecloud/server` directory, run `sudo ./start_server.sh` and observed what happen  
   - As long as you can start the server by running the `start_server.sh` script, the game server should spin up successfully on the machine start
   - When done, start the service again by running `sudo systemctl start minecloud.service` 

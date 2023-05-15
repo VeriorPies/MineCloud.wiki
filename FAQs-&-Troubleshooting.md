@@ -4,7 +4,7 @@ Please refer to the [Terraria server example](https://github.com/VeriorPies/Mine
 
 
 ### How do I change the Minecraft server version?
-_(Note: this is only for Minecraft vanilla version)_  
+_(Note: this is only for vanilla Minecraft)_  
 The easiest way to change the Minecraft server version is by changing the `MINECRAFT_SERVER_DOWNLOAD_URL` in `minecloud_configs\advanced_configs\minecraft-server-download-url.ts`.   
 There are some websites that collect the download links of older versions of Minecraft (ex: [MCVersion.net](https://mcversions.net/))   
 

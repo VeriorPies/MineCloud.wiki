@@ -37,7 +37,7 @@ Here is some useful info for changing the Java version:
 ### How do I make changes to my server after I've deployed it?
 
 To make changes to the server files, connect to your EC2 instance with an SFTP client (ex: [WinSCP](https://winscp.net/eng/index.php)). The server folder is `/opt/minecloud/server`.  
-Here's some info about how to set up a WinSCP client (will fill in more details later):  
+To set up a WinSCP client:  
 - Download and install [WinSCP](https://winscp.net/eng/index.php)
 - Install [PuTTY](https://www.putty.org/) (which should come with `PuTTY Key Generator`)
 - Setup key pair:  

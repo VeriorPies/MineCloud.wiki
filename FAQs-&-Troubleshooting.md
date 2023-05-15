@@ -16,9 +16,9 @@ The Game server is running in a [Screen](https://www.gnu.org/software/screen/) s
 - Type `sudo screen -ls` to list out the screen session, and type `sudo screen -r` to enter the session 
 - When done, use `Ctrl-a Ctrl-d` to exit the session.
 
-### How do I add MODs to the server? / How do I use my old Minecraft world?
-To spin up MineCloud with your custom server (no matter with MODs or the old Minecraft world):
-  - Pack your server folder as `server.zip` (**make sure the files are at the top level of the zip file**)  and replace `minecloud_configs/server/server.zip`
+### How to deploy Minecraft server with Mods? / How to deploy my old Minecraft worlds?
+To spin up MineCloud with a custom server (no matter with MODs or the old Minecraft world):
+  - Pack the server folder as `server.zip` (**make sure the files are at the top level of the zip file**)  and replace `minecloud_configs/server/server.zip`
   - In `minecloud_configs/MineCloud-Configs.ts`, set `DEPLOY_LOCAL_SERVER_EXECUTABLE = true`
   - If needed, edit the server start-up commands in `minecloud_configs/server/start_server.sh`
   - Run `npx cdk deploy` to deploy (**don't forget to clean up the dangling spot request if this's not your first time deploying!**)

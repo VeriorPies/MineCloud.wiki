@@ -17,7 +17,7 @@ The Game server is running in a [Screen](https://www.gnu.org/software/screen/) s
 - When done, use `Ctrl-a Ctrl-d` to exit the session.
 
 ### How to deploy Minecraft server with Mods? / How to deploy my old Minecraft worlds?
-To spin up MineCloud with a custom server (no matter with MODs or the old Minecraft world):
+To spin up MineCloud with a custom server (no matter with MODs or the old Minecraft worlds):
   - Pack the server folder as `server.zip` (**make sure the files are at the top level of the zip file**)  and replace `minecloud_configs/server/server.zip`
   - In `minecloud_configs/MineCloud-Configs.ts`, set `DEPLOY_LOCAL_SERVER_EXECUTABLE = true`
   - If needed, edit the server start-up commands in `minecloud_configs/server/start_server.sh`

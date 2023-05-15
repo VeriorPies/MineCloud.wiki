@@ -26,7 +26,7 @@ Please refer to the [Terraria server example](https://github.com/VeriorPies/Mine
 To make changes to the server files, connect to your EC2 instance with a SFTP client (ex: [WinSCP](https://winscp.net/eng/index.php)). The server folder is `/opt/minecloud/server`.  
 Here're some info about how to set up a WinSCP client (will fill in more details later):  
 - Download and install [WinSCP](https://winscp.net/eng/index.php)
-- Install Putty (which should come with `PuTTY Key Generator`)
+- Install [PuTTY](https://www.putty.org/) (which should come with `PuTTY Key Generator`)
 - Setup key pair:  
     - Open `PuTTY Key Generator` and click "Generate". When done, you should see your public key in the "Public key for pasting into OpenSSH authorized_keys" field
     - Turn on your EC2 instance, connect to the instance terminal via the AWS web console

@@ -59,7 +59,7 @@ The server folder is `/opt/minecloud/server`.
 
 ### My game server can't start (the game server keeps restarting and spamming messages in the Discord channel).  How can I troubleshoot it?  
 When you are seeing repeated messages in Discord saying the server is on and off, this means MineCloud system service isn't able to start your game service by running `start_server.sh` and is trying to restart the game server.   
-To debug what's causing the issue: 
+To troubleshoot it: 
   - Connect to the EC2 instance
   - Run `sudo systemctl stop minecloud.service` to pause the service
   - Go to `/opt/minecloud/server` directory, run `sudo ./start_server.sh`, and observed what happen  

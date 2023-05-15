@@ -1,30 +1,42 @@
+### How do I configure MineCloud to host other multiplayer games?
+
+Please refer to the [Terraria server example](https://github.com/VeriorPies/MineCloud/tree/Terraria) for more information.  
+
+
 ### How do I change the Minecraft server version?
-The easiest way to change the Minecraft server version is by changing the `MINECRAFT_SERVER_DOWNLOAD_URL` in `minecloud_configs\advanced_configs\minecraft-server-download-url.ts`. There are some websites that collect the download links of older versions of Minecraft (ex: [MCVersion.net](https://mcversions.net/))  
+The easiest way to change the Minecraft server version is by changing the `MINECRAFT_SERVER_DOWNLOAD_URL` in `minecloud_configs\advanced_configs\minecraft-server-download-url.ts`.   
+There are some websites that collect the download links of older versions of Minecraft (ex: [MCVersion.net](https://mcversions.net/))  
+
+
+### How do I interact with the game server terminal?
+
+The Game server is running in a [Screen](https://www.gnu.org/software/screen/) session. To interact with the server terminal:  
+- Connect to the EC2 instance (either via EC2 AWS console or ssh) 
+- Type `sudo screen -ls` to list out the screen session, and type `sudo screen -r` to enter the session 
+- When done, use `Ctrl-a Ctrl-d` to exit the session.
 
 ### How do I add MODs to the server? / How do I use my old Minecraft world?
 To customize your server (no matter is adding new MODs or your old Minecraft world):
   - Pack your server folder as `server.zip` (**make sure the files are at the top level of the zip file**)  and replace `minecloud_configs/server/server.zip`
   - In `minecloud_configs/MineCloud-Configs.ts`, set `DEPLOY_LOCAL_SERVER_EXECUTABLE = true`
-  - If needed, edit the server start up commands in `minecloud_configs/server/start_server.sh`
+  - If needed, edit the server start-up commands in `minecloud_configs/server/start_server.sh`
   - Run `npx cdk deploy` to deploy (**don't forget to clean up the dangling spot request if this's not your first time deploying!**)
 
 
-### How do I interact with my server terminal?
+### How do I change the Java version?  
+MineCloud [install Java using yum](https://github.com/VeriorPies/MineCloud/blob/9b4d7edee351a5d3b8fcb191d34ae4f6f00a586b/minecloud_configs/advanced_configs/custom-instance-init.ts#L16). 
+ 
+Here is some useful info for changing the Java version:  
+- [Amazon Corretto 8 Installation Instructions](https://docs.aws.amazon.com/corretto/latest/corretto-8-ug/amazon-linux-install.html)
+- [Amazon Corretto 11 Installation Instructions](https://docs.aws.amazon.com/corretto/latest/corretto-11-ug/amazon-linux-install.html)
+- [Amazon Corretto 17 Installation Instructions](https://docs.aws.amazon.com/corretto/latest/corretto-17-ug/amazon-linux-install.html)
+- [Basic Yum Commands and how to use them](http://yum.baseurl.org/wiki/YumCommands.html)
 
-The Game server is running in a [Screen](https://www.gnu.org/software/screen/) session. To interact with the server terminal:  
-- connect to the EC2 instance (either via EC2 AWS console or ssh) 
-- type `sudo screen -ls` to list out the screen session, and type `sudo screen -r` to enter the session. 
-- When done, use `Ctrl-a Ctrl-d` to exit the session.
-
-
-### How do I configure MineCloud to host other multiplayer games?
-
-Please refer to the [Terraria server example](https://github.com/VeriorPies/MineCloud/tree/Terraria) for more information.  
 
 ### How do I make changes to my server after I've deployed it?
 
-To make changes to the server files, connect to your EC2 instance with a SFTP client (ex: [WinSCP](https://winscp.net/eng/index.php)). The server folder is `/opt/minecloud/server`.  
-Here're some info about how to set up a WinSCP client (will fill in more details later):  
+To make changes to the server files, connect to your EC2 instance with an SFTP client (ex: [WinSCP](https://winscp.net/eng/index.php)). The server folder is `/opt/minecloud/server`.  
+Here's some info about how to set up a WinSCP client (will fill in more details later):  
 - Download and install [WinSCP](https://winscp.net/eng/index.php)
 - Install [PuTTY](https://www.putty.org/) (which should come with `PuTTY Key Generator`)
 - Setup key pair:  
@@ -36,28 +48,19 @@ Here're some info about how to set up a WinSCP client (will fill in more details
 - Connect to your machine with WinSCP to edit the server files
     - Before connecting, you will want to change the files owner first. To do so:  
         - In the EC2 terminal launched in previous steps. Run `sudo su` to become root user, and run `chown -R ec2-user:ec2-user /opt/minecloud/server` to change the owner of the server files to our WinSCP login user.
-        - This is a workaround of our current user permission setup. We will further address this in the future release.  
+        - This is a workaround for our current user permission setup. We will further address this in the future releases.  
     - Open WinSCP, paste in the server IP, click "Advanced" => "SSH/Authentication" and select the private key.  
     - Save and click "Login" to connect. Input "ec2-user" for the user name when prompted.   
     - You are all set now! Navigate to `/opt/minecloud/server` and start editing the server and world files.  
-
-### How do I change the Java version?  
-MineCloud [install Java using yum](https://github.com/VeriorPies/MineCloud/blob/9b4d7edee351a5d3b8fcb191d34ae4f6f00a586b/minecloud_configs/advanced_configs/custom-instance-init.ts#L16). 
- 
-Here are some useful info for changing the Java version:  
-- [Amazon Corretto 8 Installation Instructions](https://docs.aws.amazon.com/corretto/latest/corretto-8-ug/amazon-linux-install.html)
-- [Amazon Corretto 11 Installation Instructions](https://docs.aws.amazon.com/corretto/latest/corretto-11-ug/amazon-linux-install.html)
-- [Amazon Corretto 17 Installation Instructions](https://docs.aws.amazon.com/corretto/latest/corretto-17-ug/amazon-linux-install.html)
-- [Basic Yum Commands and how to use them](http://yum.baseurl.org/wiki/YumCommands.html)
-
-### How do I remove/uninstall MineCloud from my AWS account?
-To remove MineCloud, delete the `MineCloud` stack in AWS CloudFormation and go to the AWS S3 console to delete the backup bucket. We also highly recommend checking the *EC2 Spot requests page* to make sure there isn't any dangling spot request. 
 
 ### My game server can't start (the game server keeps restarting and spamming messages in the Discord channel).  How can I debug it?  
 When you are seeing repeated messages in Discord saying the server is on and off, this means MineCloud system service isn't able to start your game service by running `start_server.sh` and is trying to restart the game server.   
 To debug what's causing the issue: 
   - Connect to the EC2 instance
   - Run `sudo systemctl stop minecloud.service` to pause the service
-  - Go to `/opt/minecloud/server` directory, run `sudo ./start_server.sh` and observed what happen  
+  - Go to `/opt/minecloud/server` directory, run `sudo ./start_server.sh`, and observed what happen  
   - As long as you can start the server by running the `start_server.sh` script, the game server should spin up successfully on the machine start
   - When done, start the service again by running `sudo systemctl start minecloud.service` 
+
+### How do I remove/uninstall MineCloud from my AWS account?
+To remove MineCloud, delete the `MineCloud` stack in AWS CloudFormation and go to the AWS S3 console to delete the backup bucket. We also highly recommend checking the *EC2 Spot requests page* to make sure there isn't any dangling spot request. 

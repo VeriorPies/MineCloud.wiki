@@ -67,5 +67,5 @@ To troubleshoot it:
   - When done, start the service again by running `sudo systemctl start minecloud.service` 
 
 ### How can I setup a budget alarm? 
-Please checkout this [official tutorial](https://aws.amazon.com/blogs/aws-cloud-financial-management/getting-started-with-aws-budgets/)!   
+You may want to checkout this [official tutorial](https://aws.amazon.com/blogs/aws-cloud-financial-management/getting-started-with-aws-budgets/) :)   
 

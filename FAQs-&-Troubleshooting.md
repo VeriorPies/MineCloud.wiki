@@ -65,3 +65,7 @@ To troubleshoot it:
   - Go to `/opt/minecloud/server` directory, run `sudo ./start_server.sh`, and observe what happen  
   - As long as you can start the server by running the `start_server.sh` script, the game server should spin up successfully on the machine start
   - When done, start the service again by running `sudo systemctl start minecloud.service` 
+
+### How can I setup a budget alarm? 
+Please checkout [this tutorial](https://aws.amazon.com/blogs/aws-cloud-financial-management/getting-started-with-aws-budgets/) for more info!   
+

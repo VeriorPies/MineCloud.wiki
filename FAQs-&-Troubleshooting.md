@@ -67,5 +67,10 @@ To troubleshoot it:
   - When done, start the service again by running `sudo systemctl start minecloud.service` 
 
 ### How can I setup a budget alarm? 
-You may want to checkout this [official tutorial](https://aws.amazon.com/blogs/aws-cloud-financial-management/getting-started-with-aws-budgets/) :)   
+You may want to checkout this [official tutorial](https://aws.amazon.com/blogs/aws-cloud-financial-management/getting-started-with-aws-budgets/) :)  
+
+### Useful Linux Commands
+  - `sudo chmod +x <ScriptName>.sh`: Add execution permission to a bash script. 
+  - `sudo ./<ScriptName>.sh`: Execute a bash script. 
+  - Run `sudo su` to become a root user first and run `chown -R ec2-user:ec2-user <Folder path>` to change the owner of the files in this folder.  Once done, type `exit` to exit the root user mode.
 

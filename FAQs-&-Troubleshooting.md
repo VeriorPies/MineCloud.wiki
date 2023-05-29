@@ -8,7 +8,7 @@ To troubleshoot it:
   - When done, enable the service again by running `sudo systemctl start minecloud.service` 
 
 ### How can I setup a budget alarm? 
-You may want to checkout this [official tutorial](https://aws.amazon.com/blogs/aws-cloud-financial-management/getting-started-with-aws-budgets/) :)  
+You may want to checkout this [AWS official tutorial](https://aws.amazon.com/blogs/aws-cloud-financial-management/getting-started-with-aws-budgets/) :)  
 
 ### Useful Linux Commands
   - `sudo chmod +x <ScriptName>.sh`: Add execution permission to a bash script. 

@@ -13,4 +13,4 @@
   - When receiving commands (ex: server backup commands), the EC2 instance will run the corresponding script and send back the result to the Discord channel using the Webhook provided.
 - When there's no one online, the EC2 instance will shut down the MineCloud system service, check for backup and stop the EC2 instance.
   - By default, checking online player count is done by checking TCP connections on port 25565 (the "Minecraft way"). This logic can be easily modified by replacing the `get_connection_count.sh` script. 
-  - There's also a script template, `get_connection_count_udp_template.sh`, for UDP connections.
+  - There's also a template script, `get_connection_count_udp_template.sh`, for UDP connections.
